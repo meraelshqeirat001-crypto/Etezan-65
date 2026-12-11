@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b63">
+<meta name="description" content="Etezan65+ supports healthy aging, safe mobility, cognitive wellness and home safety for older adults and caregivers.">
+<title>Etezan65+ | اتزان الشيخوخة</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+:root{--green:#176b63;--green2:#e5f3ef;--blue:#eaf2f8;--ink:#19313b;--muted:#5c7078;--bg:#f5f8f7;--white:#fff;--line:#dce7e4;--amber:#fff2d6;--red:#fde9e7;--shadow:0 5px 18px #173d3510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Arabic",sans-serif;font-size:18px;line-height:1.6}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:13px 18px;font-weight:700;min-height:50px}.primary{background:var(--green);color:white}.soft{background:var(--green2);color:var(--green)}.plain{background:#eef2f3;color:var(--ink)}.danger{background:var(--red);color:#9b302b}.warning{background:var(--amber);color:#805500}.wrap{max-width:1150px;margin:auto;padding:18px}.hero{background:linear-gradient(120deg,#155d57,#31877b);color:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}.hero h1{font-size:clamp(28px,5vw,42px);margin:0}.hero p{margin:5px 0 0;font-size:18px;opacity:.95}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{display:flex;gap:8px;overflow:auto;padding:14px 0}.tab{white-space:nowrap;background:white;color:var(--ink);border:1px solid var(--line)}.tab.active{background:var(--green);color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}.card h2,.card h3{margin:0 0 10px}.muted{color:var(--muted)}.metric{font-size:32px;font-weight:800;color:var(--green)}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #bdcfca;border-radius:12px;padding:12px;background:white;color:var(--ink);min-height:48px}.field textarea{min-height:90px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.check input{width:23px;height:23px;flex:none;margin-top:5px;accent-color:var(--green)}.pill{display:inline-block;border-radius:999px;padding:4px 12px;background:var(--green2);color:var(--green);font-weight:700;font-size:15px}.notice{padding:14px;border-radius:14px;background:var(--blue);margin:12px 0}.notice.warn{background:var(--amber)}.notice.alert{background:var(--red)}.progress{height:13px;background:#e8efed;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0%}.section{display:none}.section.active{display:block}.exercise{border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}.exercise h3{margin:0}.small{font-size:15px}.footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}.hide{display:none!important}.rtl{text-align:right}.ltr{text-align:left}button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #8bc7bd;outline-offset:2px}@media(max-width:600px){body{font-size:17px}.wrap{padding:12px}.hero{padding:18px}.card{padding:15px}.tabs{margin-inline:-4px}.top-actions button{padding:10px 12px}}
+@media print{.top,.tabs,.no-print,.footer{display:none!important}.section{display:none!important}.section.active{display:block!important}.card{box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><strong style="color:var(--green);font-size:20px">Etezan65+</strong><div class="muted small" id="topSub">اتزان الشيخوخة • الشيخوخة الصحية</div></div>
+    <div class="top-actions no-print">
+      <button class="soft" id="langBtn" onclick="toggleLang()">English</button>
+      <button class="plain" onclick="showSection('settings')">⚙️ <span data-i="settings">الإعدادات</span></button>
+    </div>
+  </div>
+  <header class="hero">
+    <h1 id="heroTitle">اتزان الشيخوخة</h1>
+    <p id="heroDesc">حركة آمنة • ذاكرة نشطة • منزل أكثر أماناً • استقلالية أكبر</p>
+  </header>
+  <nav class="tabs no-print" id="tabs">
+    <button class="tab active" data-section="home" onclick="showSection('home')" data-i="home">الرئيسية</button>
+    <button class="tab" data-section="profile" onclick="showSection('profile')" data-i="profile">ملف المستفيد</button>
+    <button class="tab" data-section="mobility" onclick="showSection('mobility')" data-i="mobility">التوازن والحركة</button>
+    <button class="tab" data-section="brain" onclick="showSection('brain')" data-i="brain">تنشيط الذاكرة</button>
+    <button class="tab" data-section="safety" onclick="showSection('safety')" data-i="safety">أمان المنزل</button>
+    <button class="tab" data-section="monitor" onclick="showSection('monitor')" data-i="monitor">المؤشرات والمتابعة</button>
+    <button class="tab" data-section="caregiver" onclick="showSection('caregiver')" data-i="caregiver">دليل المرافق</button>
+    <button class="tab" data-section="reports" onclick="showSection('reports')" data-i="reports">التقارير</button>
+  </nav>
+
+  <main>
+  <section id="home" class="section active">
+    <div class="card">
+      <h2 data-i="welcome">مرحباً بك في Etezan65+</h2>
+      <p class="muted" data-i="welcomeText">خطوات صغيرة يومياً تدعم الحركة الآمنة، النشاط الذهني، والتواصل الاجتماعي.</p>
+      <div class="row">
+        <div><div class="muted" data-i="beneficiary">المستفيد</div><strong id="homeName">—</strong></div>
+        <div><div class="muted" data-i="age">العمر</div><strong id="homeAge">—</strong></div>
+        <div><div class="muted" data-i="today">إنجاز اليوم</div><div class="metric" id="todayCount">0/4</div></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="muted" data-i="homeScore">جاهزية أمان المنزل</div><div class="metric" id="homeSafetyScore">—%</div><div class="progress"><span id="homeSafetyBar"></span></div></div>
+      <div class="card"><div class="muted" data-i="mobilityLog">سجلات الحركة</div><div class="metric" id="mobilityCount">0</div><span class="small muted" data-i="allTime">إجمالي السجلات</span></div>
+      <div class="card"><div class="muted" data-i="alertsLog">المؤشرات المسجلة</div><div class="metric" id="alertCount">0</div><span class="small muted" data-i="reviewNeeded">تحتاج إلى مراجعة مناسبة</span></div>
+    </div>
+    <div class="card">
+      <h2 data-i="dailyPlan">خطة اليوم البسيطة</h2>
+      <div id="dailyTasks">
+        <label class="check"><input type="checkbox" data-task="move" onchange="saveDailyTask(this)"><span data-i="taskMove">نشاط حركة آمن حسب القدرة</span></label>
+        <label class="check"><input type="checkbox" data-task="brain" onchange="saveDailyTask(this)"><span data-i="taskBrain">نشاط ذهني أو لعبة ذاكرة</span></label>
+        <label class="check"><input type="checkbox" data-task="connect" onchange="saveDailyTask(this)"><span data-i="taskConnect">التواصل مع شخص مقرّب</span></label>
+        <label class="check"><input type="checkbox" data-task="environment" onchange="saveDailyTask(this)"><span data-i="taskEnvironment">تفقد مساحة الحركة في المنزل</span></label>
+      </div>
+      <p class="small muted" data-i="dailyNote">تُحفظ إنجازات اليوم على هذا الجهاز.</p>
+    </div>
+    <div class="notice warn" data-i="urgentNotice">إذا حدث سقوط أو دوخة شديدة أو ارتباك مفاجئ، أوقف النشاط واطلب المساعدة الطبية المناسبة فوراً. لا تستخدم التطبيق لتشخيص الحالة.</div>
+  </section>
+
+  <section id="profile" class="section">
+    <div class="card">
+      <h2 data-i="profileTitle">ملف المستفيد / كبير السن</h2>
+      <p class="muted" data-i="privacyText">يمكن استخدام رمز بدلاً من الاسم لتقليل البيانات الشخصية. تحفظ البيانات محلياً على الجهاز.</p>
+      <div class="field"><label data-i="nameCode">الاسم أو رمز المستفيد</label><input id="pName" placeholder="مثال: مستفيد 001"></div>
+      <div class="row">
+        <div class="field"><label data-i="ageYears">العمر (بالسنوات)</label><input id="pAge" type="number" min="65" max="120" placeholder="65"></div>
+        <div class="field"><label data-i="independence">مستوى الاستقلالية اليومية</label><select id="pInd"><option value="">اختر</option><option value="independent">مستقل / Independent</option><option value="some">يحتاج مساعدة جزئية / Some assistance</option><option value="dependent">يحتاج مساعدة كبيرة / Extensive assistance</option></select></div>
+      </div>
+      <div class="field"><label data-i="walkingAid">وسيلة مساعدة للمشي</label><select id="pAid"><option value="none">لا يوجد / None</option><option value="cane">عصا / Cane</option><option value="walker">مشاية / Walker</option><option value="wheelchair">كرسي متحرك / Wheelchair</option><option value="other">أخرى / Other</option></select></div>
+      <div class="field"><label data-i="generalNotes">ملاحظات صحية أو حركية عامة (اختياري)</label><textarea id="pNotes"></textarea></div>
+      <button class="primary" onclick="saveProfile()" data-i="saveProfile">حفظ الملف</button><span id="profileMsg" class="pill hide"></span>
+    </div>
+  </section>
+
+  <section id="mobility" class="section">
+    <div class="card">
+      <h2 data-i="mobilityTitle">برنامج التوازن والحركة الآمنة</h2>
+      <div class="notice warn" data-i="exerciseSafety">السلامة أولاً: مارس النشاط قرب سطح ثابت وبوجود مرافق عند الحاجة. لا تبدأ تمارين الوقوف أو التوازن إذا كان هناك دوار أو ألم أو عدم ثبات. أوقف التمرين عند ظهور أعراض غير معتادة.</div>
+      <div class="exercise"><h3 data-i="sitExercise">1. حركة الركبتين أثناء الجلوس</h3><p data-i="sitDesc">اجلس على كرسي ثابت مع دعم الظهر. ارفع قدماً قليلاً ثم أنزلها ببطء، وبدّل بين الساقين. كرر حسب الراحة.</p><span class="pill" data-i="seated">جلوس • منخفضة الشدة</span></div>
+      <div class="exercise"><h3 data-i="ankleExercise">2. تحريك الكاحلين</h3><p data-i="ankleDesc">أثناء الجلوس، حرّك القدم للأعلى والأسفل ثم ارسم دوائر صغيرة بالكاحل دون ألم.</p><span class="pill" data-i="seated">جلوس • منخفضة الشدة</span></div>
+      <div class="exercise"><h3 data-i="standExercise">3. الوقوف المدعوم</h3><p data-i="standDesc">فقط إذا كان الوقوف آمناً ومناسباً لك: قف قرب سطح ثابت وامسكه بكلتا اليدين، ثم اجلس ببطء. يُفضّل وجود مرافق.</p><span class="pill" data-i="supported">وقوف مدعوم • بإشراف عند الحاجة</span></div>
+      <div class="exercise"><h3 data-i="balanceExercise">4. نقل الوزن البسيط</h3><p data-i="balanceDesc">مع الإمساك بسطح ثابت ومرافق قريب، انقل الوزن بلطف من قدم إلى أخرى. لا تنفذها دون دعم.</p><span class="pill" data-i="supported">توازن • دعم ضروري</span></div>
+    </div>
+    <div class="card">
+      <h2 data-i="logExercise">تسجيل ما بعد النشاط</h2>
+      <div class="field"><label data-i="exerciseDone">النشاط الذي تم</label><select id="mExercise"><option value="seated">تمارين الجلوس</option><option value="ankle">تحريك الكاحلين</option><option value="stand">الوقوف المدعوم</option><option value="balance">نقل الوزن</option><option value="other">نشاط آخر</option></select></div>
+      <div class="row">
+        <div class="field"><label data-i="steadiness">الشعور بالثبات</label><select id="mStable"><option value="good">جيد</option><option value="moderate">متوسط</option><option value="low">ضعيف / غير ثابت</option></select></div>
+        <div class="field"><label data-i="fatigue">التعب بعد النشاط</label><select id="mFatigue"><option value="none">لا يوجد</option><option value="mild">خفيف</option><option value="moderate">متوسط</option><option value="severe">شديد</option></select></div>
+      </div>
+      <div class="field"><label data-i="mNotes">ملاحظات</label><textarea id="mNotes"></textarea></div>
+      <button class="primary" onclick="saveMobility()" data-i="saveLog">حفظ سجل النشاط</button>
+      <div id="mobilityHistory" class="small muted"></div>
+    </div>
+  </section>
+
+  <section id="brain" class="section">
+    <div class="card">
+      <h2 data-i="brainTitle">منشّط الذاكرة واليقظة الذهنية</h2>
+      <p class="muted" data-i="brainIntro">أنشطة مرحة دون توقيت أو درجات ضاغطة. يمكن طلب مساعدة المرافق.</p>
+      <div class="exercise"><h3 data-i="orientation">التوجه بالوقت والمكان</h3><p data-i="orientationQ">ما اليوم؟ أين نحن الآن؟ وما الفصل أو الشهر الحالي؟</p><textarea id="brainOrientation" placeholder="اكتب الإجابة أو ناقشها مع المرافق"></textarea></div>
+      <div class="exercise"><h3 data-i="memory">الذاكرة القصيرة</h3><p data-i="memoryPrompt">اقرأ الكلمات: باب – تفاحة – كتاب. غطِّ الكلمات وحاول تذكرها بعد قليل.</p><button class="soft" onclick="toggleWords()" data-i="showWords">إظهار / إخفاء الكلمات</button><p id="memoryWords" class="pill hide">باب • تفاحة • كتاب</p><div class="field"><label data-i="recall">الكلمات التي تذكرتها</label><input id="brainRecall"></div></div>
+      <div class="exercise"><h3 data-i="focus">التركيز والربط</h3><p data-i="focusQ">اذكر ثلاثة أشياء نستخدمها في المطبخ، أو اربط كل غرض باستخدامه.</p><textarea id="brainFocus"></textarea></div>
+      <button class="primary" onclick="saveBrain()" data-i="saveBrain">حفظ النشاط الذهني</button><span id="brainMsg" class="pill hide"></span>
+    </div>
+  </section>
+
+  <section id="safety" class="section">
+    <div class="card">
+      <h2 data-i="safetyTitle">فاحص أمان المنزل والوقاية من السقوط</h2>
+      <p data-i="safetyIntro" class="muted">حدد "آمن" فقط إذا تحققت من العنصر فعلياً. العناصر غير الآمنة تحتاج إلى معالجة.</p>
+      <div id="safetyItems"></div>
+      <div class="row"><div><div class="muted" data-i="readiness">جاهزية الأمان المنزلي</div><div class="metric" id="safetyScore">0%</div></div><div><div class="progress"><span id="safetyBar"></span></div><p id="safetyText" class="small muted"></p></div></div>
+      <button class="primary" onclick="saveSafety()" data-i="saveSafety">حفظ فحص المنزل</button>
+    </div>
+  </section>
+
+  <section id="monitor" class="section">
+    <div class="card">
+      <h2 data-i="monitorTitle">المؤشرات المبكرة والتقييم التمريضي</h2>
+      <div class="notice alert" data-i="redFlag">الارتباك المفاجئ، ضعف مفاجئ، صعوبة الكلام، ألم الصدر، الإغماء أو الدوخة الشديدة قد تكون علامات طارئة. اطلب خدمات الطوارئ فوراً ولا تنتظر تسجيلها في التطبيق.</div>
+      <div class="field"><label data-i="indicator">التغير الملحوظ</label><select id="aType"><option value="dizziness">دوخة</option><option value="stumble">تعثر متكرر</option><option value="confusion">ارتباك مفاجئ</option><option value="activity">تراجع النشاط</option><option value="social">انخفاض التواصل</option><option value="fall">حدوث سقوط</option><option value="other">أخرى</option></select></div>
+      <div class="field"><label data-i="severity">مستوى القلق / الحاجة للمتابعة</label><select id="aSeverity"><option value="observe">ملاحظة ومتابعة</option><option value="soon">التواصل مع مختص قريباً</option><option value="urgent">حالة عاجلة / اطلب المساعدة الآن</option></select></div>
+      <div class="field"><label data-i="when">متى حدث؟</label><input id="aWhen" type="datetime-local"></div>
+      <div class="field"><label data-i="details">تفاصيل وملاحظات</label><textarea id="aDetails"></textarea></div>
+      <button class="primary" onclick="saveAlert()" data-i="saveIndicator">حفظ المؤشر</button>
+      <div id="alertHistory"></div>
+    </div>
+  </section>
+
+  <section id="caregiver" class="section">
+    <div class="card">
+      <h2 data-i="careTitle">دليل الأسرة ومقدم الرعاية</h2>
+      <div class="exercise"><h3 data-i="care1">دعم الاستقلالية</h3><p data-i="care1p">شجّع كبير السن على أداء ما يستطيع بأمان، وامنحه الوقت والاختيار. لا تنفذ المهام بدلاً منه تلقائياً.</p></div>
+      <div class="exercise"><h3 data-i="care2">تهيئة بيئة آمنة</h3><p data-i="care2p">أبقِ الممرات خالية، وفّر إضاءة كافية، وثبّت مقابض الدعم المناسبة، واجعل الهاتف والأغراض اليومية في متناول اليد.</p></div>
+      <div class="exercise"><h3 data-i="care3">التواصل والكرامة</h3><p data-i="care3p">تحدث بهدوء ووجّه سؤالاً واحداً في كل مرة، واحترم الخصوصية والقرارات والتفضيلات.</p></div>
+      <div class="exercise"><h3 data-i="care4">مراقبة التغيرات</h3><p data-i="care4p">لاحظ التغير الجديد عن المعتاد في المشي أو الوعي أو الشهية أو النشاط أو التواصل، وشاركه مع الفريق الصحي.</p></div>
+      <div class="notice warn" data-i="careSafety">لا تسحب الشخص أو تحاول إيقاف سقوطه بطريقة قد تؤذيكما. اطلب المساعدة وتأكد من عدم وجود إصابة قبل تحريكه.</div>
+    </div>
+  </section>
+
+  <section id="reports" class="section">
+    <div class="card" id="reportArea">
+      <h2 data-i="reportTitle">ملخص المتابعة التمريضية</h2>
+      <p class="muted small" data-i="reportDesc">ملخص تنظيمي للملاحظات المسجلة، وليس تشخيصاً أو بديلاً عن التقييم السريري.</p>
+      <div id="reportContent"></div>
+      <div class="row no-print">
+        <button class="primary" onclick="window.print()" data-i="print">طباعة / حفظ PDF</button>
+        <button class="soft" onclick="exportData()" data-i="export">تصدير نسخة احتياطية</button>
+        <button class="soft" onclick="copyReport()" data-i="copy">نسخ الملخص</button>
+      </div>
+      <div class="field no-print"><label data-i="restore">استعادة نسخة احتياطية JSON</label><input type="file" id="restoreFile" accept=".json,application/json"><button class="plain" onclick="restoreData()" data-i="restoreBtn">استعادة البيانات</button></div>
+    </div>
+  </section>
+
+  <section id="settings" class="section">
+    <div class="card">
+      <h2 data-i="settingsTitle">الإعدادات والخصوصية</h2>
+      <p data-i="settingsText">تُخزّن المعلومات في مساحة التخزين المحلية للمتصفح على هذا الجهاز. لا تُرسل تلقائياً إلى خادم. احفظ نسخة احتياطية عند الحاجة، ولا تدخل معلومات تعريفية حساسة.</p>
+      <button class="soft" onclick="exportData()" data-i="backup">إنشاء نسخة احتياطية</button>
+      <button class="danger" onclick="clearData()" data-i="clear">حذف جميع البيانات المحلية</button>
+      <div class="notice" data-i="disclaimer">هذا التطبيق أداة تثقيف ومتابعة عامة. التمارين ليست وصفة علاج طبيعي فردية، ويجب تكييفها مع قدرات الشخص وتوجيه الفريق الصحي. لا يؤخر استخدام التطبيق طلب الرعاية العاجلة.</div>
+    </div>
+  </section>
+  </main>
+  <div class="footer">Etezan65+ • Healthy Aging & Functional Independence • <span data-i="version">نسخة أولية 1.0</span></div>
+</div>
+<script>
+const translations={
+en:{
+settings:"Settings",home:"Home",profile:"Beneficiary Profile",mobility:"Balance & Mobility",brain:"Brain Gym",safety:"Home Safety",monitor:"Early Indicators",caregiver:"Caregiver Guide",reports:"Nursing Reports",
+welcome:"Welcome to Etezan65+",welcomeText:"Small daily steps support safe movement, mental activity and social connection.",beneficiary:"Beneficiary",age:"Age",today:"Today's progress",homeScore:"Home safety readiness",mobilityLog:"Mobility logs",allTime:"Total records",alertsLog:"Recorded indicators",reviewNeeded:"For appropriate review",dailyPlan:"Simple daily plan",taskMove:"Safe movement activity, as appropriate",taskBrain:"A cognitive activity or memory game",taskConnect:"Connect with someone you care about",taskEnvironment:"Check the walking area at home",dailyNote:"Today's progress is saved on this device.",urgentNotice:"If a fall, severe dizziness or sudden confusion occurs, stop the activity and seek appropriate medical help immediately. Do not use this app to diagnose.",
+profileTitle:"Beneficiary / Older Adult Profile",privacyText:"Use a code instead of a name to reduce personal data. Information is stored locally on this device.",nameCode:"Name or beneficiary code",ageYears:"Age (years)",independence:"Daily independence level",walkingAid:"Walking aid",generalNotes:"General health or mobility notes (optional)",saveProfile:"Save profile",
+mobilityTitle:"Safe Balance & Mobility Program",exerciseSafety:"Safety first: exercise near a stable support and with a caregiver if needed. Do not start standing or balance exercises if dizzy, in pain or unsteady. Stop if unusual symptoms occur.",sitExercise:"1. Seated knee lifts",sitDesc:"Sit in a stable chair with back support. Gently lift one foot, lower slowly, then alternate legs. Repeat as comfortable.",ankleExercise:"2. Ankle movements",ankleDesc:"While seated, move feet up and down, then make small ankle circles without pain.",standExercise:"3. Supported sit-to-stand",standDesc:"Only if standing is safe and appropriate: hold a stable support with both hands, then sit slowly. A caregiver nearby is recommended.",balanceExercise:"4. Gentle weight shifting",balanceDesc:"Holding a stable support with a caregiver nearby, gently shift weight from one foot to the other. Do not do this unsupported.",seated:"Seated • Low intensity",supported:"Supported standing • Supervision as needed",logExercise:"After-activity log",exerciseDone:"Activity completed",steadiness:"Perceived steadiness",fatigue:"Fatigue after activity",mNotes:"Notes",saveLog:"Save activity log",
+brainTitle:"Memory & Mindfulness",brainIntro:"Enjoyable activities without timers or pressure. A caregiver may assist.",orientation:"Time and place orientation",orientationQ:"What day is it? Where are we now? What is the current month or season?",memory:"Short-term memory",memoryPrompt:"Read these words: door – apple – book. Hide the words and try to recall them later.",showWords:"Show / hide words",recall:"Words recalled",focus:"Attention and association",focusQ:"Name three things used in a kitchen, or match an object with its use.",saveBrain:"Save cognitive activity",
+safetyTitle:"Home Safety & Fall Prevention Check",safetyIntro:"Select “Safe” only after physically checking the item. Unsafe items need attention.",readiness:"Home safety readiness",saveSafety:"Save home check",
+monitorTitle:"Early Indicators & Nursing Review",redFlag:"Sudden confusion, sudden weakness, difficulty speaking, chest pain, fainting or severe dizziness may be emergencies. Seek emergency help immediately; do not wait to record them in the app.",indicator:"Observed change",severity:"Concern / follow-up level",when:"When did it happen?",details:"Details and notes",saveIndicator:"Save indicator",
+careTitle:"Family & Caregiver Guide",care1:"Support independence",care1p:"Encourage the older adult to do what they can safely. Allow time and choice; do not automatically take over tasks.",care2:"Create a safer environment",care2p:"Keep pathways clear, provide good lighting, install appropriate grab bars and keep daily items within reach.",care3:"Communication and dignity",care3p:"Speak calmly, ask one question at a time, and respect privacy, decisions and preferences.",care4:"Notice changes",care4p:"Notice new changes in walking, awareness, appetite, activity or social contact and share them with the health team.",careSafety:"Do not pull someone or attempt an unsafe catch during a fall. Seek help and check for injury before moving them.",
+reportTitle:"Nursing Follow-up Summary",reportDesc:"An organized summary of recorded observations, not a diagnosis or substitute for clinical assessment.",print:"Print / Save PDF",export:"Export backup",copy:"Copy summary",restore:"Restore JSON backup",restoreBtn:"Restore data",
+settingsTitle:"Settings & Privacy",settingsText:"Information is stored in this browser's local storage on this device. It is not automatically sent to a server. Keep a backup when needed and avoid entering sensitive identifying information.",backup:"Create backup",clear:"Delete all local data",disclaimer:"This app is a general education and follow-up tool. Exercises are not an individualized physiotherapy prescription and should be adapted to the person's abilities and health-team guidance. Never delay urgent care to use this app.",version:"Prototype 1.0"
+},
+ar:{}
+};
+const safetyLabels=[
+["light","الإضاءة كافية في الممرات والغرف","Lighting is adequate in rooms and hallways"],
+["rugs","السجاد مثبت ولا توجد حواف ملتفة","Rugs are secured with no curled edges"],
+["bathroom","الحمام جاف وتوجد وسائل دعم مناسبة","Bathroom is dry and suitable support is available"],
+["pathways","الممرات خالية من العوائق والأسلاك","Pathways are clear of clutter and cords"],
+["footwear","الأحذية مناسبة وثابتة وغير زلقة","Footwear is well-fitting and non-slip"],
+["stairs","السلالم مزودة بدرابزين واضح وثابت","Stairs have secure, visible handrails"],
+["reach","الأغراض اليومية في متناول اليد","Daily-use items are within easy reach"],
+["vision","النظارات أو وسائل السمع متاحة عند الحاجة","Glasses or hearing aids are available as needed"]
+];
+let state={profile:{},mobility:[],brain:[],alerts:[],safety:{},daily:{},lang:"ar"};
+const $=id=>document.getElementById(id);
+function load(){try{const s=JSON.parse(localStorage.getItem("etezan65_data")||"{}");state={...state,...s};}catch(e){}}
+function persist(){localStorage.setItem("etezan65_data",JSON.stringify(state));renderAll();}
+function toggleLang(){state.lang=state.lang==="ar"?"en":"ar";if(state.lang==="ar"){localStorage.setItem("etezan65_data",JSON.stringify(state));location.reload();return;}persist();}
+function t(key){return (translations[state.lang]||{})[key]||key}
+function applyLanguage(){
+ const en=state.lang==="en";document.documentElement.lang=state.lang;document.documentElement.dir=en?"ltr":"rtl";
+ document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i; if(t(k)!==k)el.textContent=t(k)});
+ $("langBtn").textContent=en?"العربية":"English";
+ $("heroTitle").textContent=en?"Etezan65+":"اتزان الشيخوخة";
+ $("heroDesc").textContent=en?"Safe movement • Active mind • Safer home • Greater independence":"حركة آمنة • ذاكرة نشطة • منزل أكثر أماناً • استقلالية أكبر";
+ $("topSub").textContent=en?"Healthy Aging • Late Adulthood":"اتزان الشيخوخة • الشيخوخة الصحية";
+ renderSafety();
+}
+function showSection(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.section===id));if(id==="reports")renderReport();window.scrollTo({top:0,behavior:"smooth"});}
+function saveProfile(){const age=Number($("pAge").value);if(age&&age<65){alert(state.lang==="ar"?"العمر المستهدف 65 سنة فأكثر.":"The target age is 65+.");return}state.profile={name:$("pName").value.trim(),age:$("pAge").value,ind:$("pInd").value,aid:$("pAid").value,notes:$("pNotes").value};persist();$("profileMsg").textContent=state.lang==="ar"?"تم الحفظ":"Saved";$("profileMsg").classList.remove("hide");}
+function saveMobility(){state.mobility.unshift({date:new Date().toISOString(),exercise:$("mExercise").value,stable:$("mStable").value,fatigue:$("mFatigue").value,notes:$("mNotes").value});$("mNotes").value="";persist();}
+function toggleWords(){$("memoryWords").classList.toggle("hide")}
+function saveBrain(){state.brain.unshift({date:new Date().toISOString(),orientation:$("brainOrientation").value,recall:$("brainRecall").value,focus:$("brainFocus").value});persist();$("brainMsg").textContent=state.lang==="ar"?"تم حفظ النشاط":"Activity saved";$("brainMsg").classList.remove("hide");}
+function renderSafety(){const box=$("safetyItems");if(!box)return;box.innerHTML="";safetyLabels.forEach(([k,ar,en])=>{const safe=state.safety[k]===true;const label=state.lang==="ar"?ar:en;const div=document.createElement("label");div.className="check";div.innerHTML=`<input type="checkbox" data-safe="${k}" ${safe?"checked":""}><span>${label}</span>`;div.querySelector("input").addEventListener("change",e=>{state.safety[k]=e.target.checked;updateSafetyScore()});box.appendChild(div)});updateSafetyScore();}
+function updateSafetyScore(){const n=safetyLabels.filter(x=>state.safety[x[0]]===true).length;const pct=Math.round(n/safetyLabels.length*100);$("safetyScore").textContent=pct+"%";$("safetyBar").style.width=pct+"%";$("safetyText").textContent=state.lang==="ar"?`${n} من ${safetyLabels.length} عناصر تم التحقق منها كآمنة. عالج العناصر غير الآمنة.`:`${n} of ${safetyLabels.length} items checked safe. Address unsafe items.`;$("homeSafetyScore").textContent=pct+"%";$("homeSafetyBar").style.width=pct+"%";}
+function saveSafety(){persist();alert(state.lang==="ar"?"تم حفظ فحص المنزل":"Home check saved");}
+function saveAlert(){const when=$("aWhen").value||new Date().toISOString();state.alerts.unshift({date:when,type:$("aType").value,severity:$("aSeverity").value,details:$("aDetails").value});$("aDetails").value="";persist();}
+function saveDailyTask(el){const today=new Date().toISOString().slice(0,10);state.daily[today]=state.daily[today]||{};state.daily[today][el.dataset.task]=el.checked;persist();}
+function fmt(d){try{return new Date(d).toLocaleString(state.lang==="ar"?"ar-JO":"en-US")}catch(e){return d}}
+function renderAll(){
+ applyLanguage();const p=state.profile||{};$("homeName").textContent=p.name||"—";$("homeAge").textContent=p.age?(p.age+" "+(state.lang==="ar"?"سنة":"years")):"—";
+ $("pName").value=p.name||"";$("pAge").value=p.age||"";$("pInd").value=p.ind||"";$("pAid").value=p.aid||"none";$("pNotes").value=p.notes||"";
+ $("mobilityCount").textContent=state.mobility.length;$("alertCount").textContent=state.alerts.length;
+ const today=new Date().toISOString().slice(0,10),tasks=state.daily[today]||{};document.querySelectorAll("[data-task]").forEach(el=>el.checked=!!tasks[el.dataset.task]);$("todayCount").textContent=Object.values(tasks).filter(Boolean).length+"/4";
+ updateSafetyScore();renderHistories();renderReport();
+}
+function renderHistories(){
+ $("mobilityHistory").innerHTML=state.mobility.slice(0,5).map(x=>`<p>• ${fmt(x.date)} — ${escapeHtml(x.exercise)} / ${escapeHtml(x.stable)} / ${escapeHtml(x.fatigue)}</p>`).join("");
+ $("alertHistory").innerHTML=state.alerts.slice(0,8).map(x=>`<div class="notice ${x.severity==="urgent"?"alert":x.severity==="soon"?"warn":""}"><strong>${escapeHtml(x.type)}</strong> • ${fmt(x.date)}<br>${escapeHtml(x.details||"")}</div>`).join("");
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderReport(){const p=state.profile||{},en=state.lang==="en";const safe=safetyLabels.filter(x=>state.safety[x[0]]).length;const recent=state.alerts.slice(0,10);$("reportContent").innerHTML=`
+<h3>${en?"Beneficiary details":"بيانات المستفيد"}</h3><p>${en?"Name/code":"الاسم/الرمز"}: ${escapeHtml(p.name||"—")} | ${en?"Age":"العمر"}: ${escapeHtml(p.age||"—")}</p>
+<p>${en?"Independence":"الاستقلالية"}: ${escapeHtml(p.ind||"—")} | ${en?"Walking aid":"وسيلة المشي"}: ${escapeHtml(p.aid||"—")}</p>
+<p>${en?"General notes":"ملاحظات عامة"}: ${escapeHtml(p.notes||"—")}</p>
+<h3>${en?"Activity":"النشاط والحركة"}</h3><p>${en?"Mobility records":"سجلات الحركة"}: ${state.mobility.length} | ${en?"Cognitive activities":"الأنشطة الذهنية"}: ${state.brain.length}</p>
+${state.mobility.slice(0,5).map(x=>`<p>• ${fmt(x.date)} — ${escapeHtml(x.exercise)}, ${escapeHtml(x.stable)}, ${escapeHtml(x.fatigue)}</p>`).join("")}
+<h3>${en?"Home safety":"سلامة المنزل"}</h3><p>${safe}/${safetyLabels.length} (${Math.round(safe/safetyLabels.length*100)}%) ${en?"items checked safe":"عناصر تم التحقق منها كآمنة"}</p>
+<h3>${en?"Early indicators":"المؤشرات المبكرة"}</h3>${recent.length?recent.map(x=>`<p>• ${fmt(x.date)} — ${escapeHtml(x.type)} / ${escapeHtml(x.severity)}: ${escapeHtml(x.details||"")}</p>`).join(""):(en?"No indicators recorded.":"لا توجد مؤشرات مسجلة.")}
+<p class="small muted">${en?"Generated":"تاريخ إنشاء الملخص"}: ${fmt(new Date().toISOString())}</p>`;}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Etezan65Plus-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(a.href);}
+function restoreData(){const f=$("restoreFile").files[0];if(!f)return alert(state.lang==="ar"?"اختر ملف النسخة الاحتياطية أولاً":"Choose a backup file first");const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=="object")throw Error();state={...state,...d};persist();alert(state.lang==="ar"?"تمت استعادة البيانات":"Backup restored");}catch(e){alert(state.lang==="ar"?"ملف غير صالح":"Invalid backup file")}};r.readAsText(f);}
+function copyReport(){const txt=$("reportContent").innerText;navigator.clipboard?.writeText(txt).then(()=>alert(state.lang==="ar"?"تم نسخ الملخص":"Summary copied")).catch(()=>alert(txt));}
+function clearData(){if(confirm(state.lang==="ar"?"هل أنت متأكد من حذف جميع البيانات المحلية؟ لا يمكن التراجع.":"Delete all local data? This cannot be undone.")){localStorage.removeItem("etezan65_data");state={profile:{},mobility:[],brain:[],alerts:[],safety:{},daily:{},lang:state.lang};renderAll();}}
+load();renderAll();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body></html>
